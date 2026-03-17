@@ -1,118 +1,183 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Special Surprise 💖</title>
+<title>A Small Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
 
 <style>
-body{
+body {
   margin:0;
-  font-family:cursive;
-  background:linear-gradient(135deg,#ff9a9e,#fecfef);
+  font-family: 'Playfair Display', serif;
+  background: #f8e1e7;
+  color:#333;
   text-align:center;
-  padding:20px;
   overflow:hidden;
 }
 
-h1{color:#ff2e74;}
-h2{color:#ff4d88;}
+.screen {
+  display:none;
+  height:100vh;
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
 
-.section{margin:30px 0;}
+.active { display:flex; }
 
-.btn{
-  padding:15px 30px;
-  font-size:18px;
-  background:#ff2e74;
-  color:white;
+h1 { font-size:32px; }
+p { font-size:20px; line-height:1.6; }
+
+button {
+  margin-top:30px;
+  padding:10px 22px;
   border:none;
-  border-radius:30px;
+  border-radius:20px;
+  background:#e75480;
+  color:white;
+  font-size:16px;
+}
+
+/* Countdown */
+#countdown {
+  font-size:26px;
+  margin-top:20px;
+}
+
+/* Envelope */
+.envelope {
+  width:220px;
+  height:140px;
+  background:#e75480;
+  position:relative;
+  border-radius:12px;
   cursor:pointer;
 }
 
-/* Hidden sections */
-.hidden{
-  display:none;
+.flap {
+  width:100%;
+  height:100%;
+  background:#ff8fab;
+  position:absolute;
+  top:0;
+  left:0;
+  clip-path: polygon(0 0, 50% 50%, 100% 0);
+  transition:0.6s;
 }
 
-/* Hearts */
-.heart{
-  position:fixed;
-  color:red;
-  font-size:24px;
-  animation:float 4s linear forwards;
+.open .flap {
+  transform:rotateX(180deg);
 }
 
-@keyframes float{
-  0%{transform:translateY(0);}
-  100%{transform:translateY(-600px);}
+/* Fade */
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
 }
+.fade { animation: fadeIn 0.8s; }
 </style>
 </head>
 
-<body>
+<body onclick="playMusic()">
 
-<h1>Hey Cutiee ❤️</h1>
-<p>I made something for you… thoda sa special 😏💖</p>
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
 
-<div class="section">
-<button class="btn" onclick="step1()">Click here 👀</button>
+<!-- Countdown -->
+<div class="screen active" id="countScreen">
+  <h1>⏳ Please wait...</h1>
+  <p>A small surprise is getting ready 😊</p>
+  <div id="countdown"></div>
 </div>
 
-<div id="step1" class="hidden section">
-<h2>Wait wait 😳</h2>
-<p>Pehle ek question… ready ho na? 😌</p>
-<button class="btn" onclick="step2()">Haan bolo ❤️</button>
+<!-- Envelope -->
+<div class="screen" id="envelopeScreen">
+  <h1>💌 A small note for you</h1>
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+  </div>
+  <p>(Tap to open)</p>
 </div>
 
-<div id="step2" class="hidden section">
-<h2>Last chance 😏</h2>
-<p>Pakki baat? baad me bolna mat warning nahi di 😆</p>
-<button class="btn" onclick="step3()">Yesss 💖</button>
+<!-- Slides -->
+<div class="screen" id="slide1">
+  <h1>Hello Cutiee</h1>
+  <p>This is just a small effort to make your day a little better 😊</p>
+  <button onclick="next(2)">Next</button>
 </div>
 
-<div id="step3" class="hidden section">
-<h2>Okay then… 🫣</h2>
-<p>3... 2... 1...</p>
-<button class="btn" onclick="finalSurprise()">Open Surprise 🎁</button>
+<div class="screen" id="slide2">
+  <h1>🙂</h1>
+  <p>You are genuinely a nice person,<br>
+  and yes… sometimes a little funny too 😄</p>
+  <button onclick="next(3)">Next</button>
 </div>
 
-<div id="final" class="hidden section">
-<h2>💖 BOOM 💖</h2>
-<p>
-You are my favorite notification 📱❤️<br><br>
-Aur sach bolu… 😏<br>
-With you, I don’t need to get high…<br>
-my mood is already floating 😌✨
-</p>
+<div class="screen" id="slide3">
+  <h1>🌟</h1>
+  <p>I hope today brings you good moments,<br>
+  calm vibes, and lots of smiles ✨</p>
+  <button onclick="next(4)">Next</button>
+</div>
 
-<h3>✨ Forever yours 💫 chinT ✨</h3>
+<div class="screen" id="final">
+  <h1>🎂 Happy Birthday</h1>
+  <p>Wishing you a day full of good moments,<br>
+  calm vibes, and genuine smiles 😊</p>
 </div>
 
 <script>
-function step1(){
-  document.getElementById("step1").style.display="block";
+// MUSIC
+function playMusic(){
+  document.getElementById("music").play();
 }
 
-function step2(){
-  document.getElementById("step2").style.display="block";
-}
+// COUNTDOWN
+let birthday = new Date("March 21, 2026 00:00:00").getTime();
 
-function step3(){
-  document.getElementById("step3").style.display="block";
-}
+let timer = setInterval(function() {
+  let now = new Date().getTime();
+  let diff = birthday - now;
 
-function finalSurprise(){
-  document.getElementById("final").style.display="block";
+  let days = Math.floor(diff / (1000*60*60*24));
+  let hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+  let mins = Math.floor((diff % (1000*60*60))/(1000*60));
+  let secs = Math.floor((diff % (1000*60))/1000);
 
-  for(let i=0;i<30;i++){
-    let heart=document.createElement("div");
-    heart.className="heart";
-    heart.innerHTML="❤";
-    heart.style.left=Math.random()*100+"vw";
-    heart.style.top="100vh";
-    document.body.appendChild(heart);
-    setTimeout(()=>heart.remove(),4000);
+  document.getElementById("countdown").innerHTML =
+    days + "d " + hours + "h " + mins + "m " + secs + "s";
+
+  if (diff < 0) {
+    clearInterval(timer);
+    show("envelopeScreen");
   }
+}, 1000);
+
+// SCREEN SWITCH
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// ENVELOPE
+function openEnvelope(){
+  document.querySelector(".envelope").classList.add("open");
+  setTimeout(()=>{
+    show("slide1");
+  },700);
+}
+
+// NEXT
+function next(num){
+  show("slide"+num);
 }
 </script>
 
