@@ -44,12 +44,6 @@ button {
   font-size:16px;
 }
 
-/* Countdown */
-#countdown {
-  font-size:26px;
-  margin-top:20px;
-}
-
 /* Envelope */
 .envelope {
   width:220px;
@@ -74,13 +68,6 @@ button {
 .open .flap {
   transform:rotateX(180deg);
 }
-
-/* Fade */
-@keyframes fadeIn {
-  from {opacity:0;}
-  to {opacity:1;}
-}
-.fade { animation: fadeIn 0.8s; }
 </style>
 </head>
 
@@ -91,15 +78,8 @@ button {
   <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
 </audio>
 
-<!-- Countdown -->
-<div class="screen active" id="countScreen">
-  <h1>⏳ Please wait...</h1>
-  <p>A small surprise is getting ready 😊</p>
-  <div id="countdown"></div>
-</div>
-
 <!-- Envelope -->
-<div class="screen" id="envelopeScreen">
+<div class="screen active" id="envelopeScreen">
   <h1>💌 A small note for you</h1>
   <div class="envelope" onclick="openEnvelope()">
     <div class="flap"></div>
@@ -128,10 +108,11 @@ button {
   <button onclick="next(4)">Next</button>
 </div>
 
+<!-- Final -->
 <div class="screen" id="final">
-  <h1>🎂 Happy Birthday</h1>
-  <p>Wishing you a day full of good moments,<br>
-  calm vibes, and genuine smiles 😊</p>
+  <h1>🎂 Happy Birthday in Advance</h1>
+  <p>Just a little early wish for someone special 😊<br>
+  Hope your day turns out really nice and memorable ✨</p>
 </div>
 
 <script>
@@ -139,27 +120,6 @@ button {
 function playMusic(){
   document.getElementById("music").play();
 }
-
-// COUNTDOWN
-let birthday = new Date("March 21, 2026 00:00:00").getTime();
-
-let timer = setInterval(function() {
-  let now = new Date().getTime();
-  let diff = birthday - now;
-
-  let days = Math.floor(diff / (1000*60*60*24));
-  let hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
-  let mins = Math.floor((diff % (1000*60*60))/(1000*60));
-  let secs = Math.floor((diff % (1000*60))/1000);
-
-  document.getElementById("countdown").innerHTML =
-    days + "d " + hours + "h " + mins + "m " + secs + "s";
-
-  if (diff < 0) {
-    clearInterval(timer);
-    show("envelopeScreen");
-  }
-}, 1000);
 
 // SCREEN SWITCH
 function show(id){
