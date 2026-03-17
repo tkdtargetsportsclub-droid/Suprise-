@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Surprise 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:cursive;
+  background:linear-gradient(135deg,#ff9a9e,#fecfef);
+  text-align:center;
+  padding:20px;
+  overflow:hidden;
+}
+
+h1{color:#ff2e74;}
+h2{color:#ff4d88;}
+
+.section{margin:30px 0;}
+
+.btn{
+  padding:15px 30px;
+  font-size:18px;
+  background:#ff2e74;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* Hidden sections */
+.hidden{
+  display:none;
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  color:red;
+  font-size:24px;
+  animation:float 4s linear forwards;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-600px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey Cutiee ❤️</h1>
+<p>I made something for you… thoda sa special 😏💖</p>
+
+<div class="section">
+<button class="btn" onclick="step1()">Click here 👀</button>
+</div>
+
+<div id="step1" class="hidden section">
+<h2>Wait wait 😳</h2>
+<p>Pehle ek question… ready ho na? 😌</p>
+<button class="btn" onclick="step2()">Haan bolo ❤️</button>
+</div>
+
+<div id="step2" class="hidden section">
+<h2>Last chance 😏</h2>
+<p>Pakki baat? baad me bolna mat warning nahi di 😆</p>
+<button class="btn" onclick="step3()">Yesss 💖</button>
+</div>
+
+<div id="step3" class="hidden section">
+<h2>Okay then… 🫣</h2>
+<p>3... 2... 1...</p>
+<button class="btn" onclick="finalSurprise()">Open Surprise 🎁</button>
+</div>
+
+<div id="final" class="hidden section">
+<h2>💖 BOOM 💖</h2>
+<p>
+You are my favorite notification 📱❤️<br><br>
+Aur sach bolu… 😏<br>
+With you, I don’t need to get high…<br>
+my mood is already floating 😌✨
+</p>
+
+<h3>✨ Forever yours 💫 chinT ✨</h3>
+</div>
+
+<script>
+function step1(){
+  document.getElementById("step1").style.display="block";
+}
+
+function step2(){
+  document.getElementById("step2").style.display="block";
+}
+
+function step3(){
+  document.getElementById("step3").style.display="block";
+}
+
+function finalSurprise(){
+  document.getElementById("final").style.display="block";
+
+  for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top="100vh";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
